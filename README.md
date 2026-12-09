@@ -39,3 +39,23 @@ date: 2026-08-03
 3. discom 本体への通常 push でも記事は毎回リビルドされる。
 
 反映まで push から 6〜7 分程度（CI テスト + Docker ビルド込み）。
+
+## 予約投稿
+
+main に置いた記事はすぐ公開されるので、予約中の記事は **`scheduled` ブランチ**の直下に置く。
+front matter に公開日時（日本時間）を書く。
+
+```markdown
+---
+title: 記事タイトル
+description: 説明文
+date: 2026-12-10
+publish_at: 2026-12-10 12:00
+---
+```
+
+- `.github/workflows/publish-scheduled.yml` が毎時（7分）動き、`publish_at` を過ぎた記事を
+  `publish_at` の行を外して main へ移し、`scheduled` から消す。そのあと
+  `notify-discom.yml` を起動して再ビルドする（公開は `publish_at` の 0〜1 時間後＋ビルドの 6〜7 分）。
+- すぐ確かめたいときは Actions → Publish scheduled articles → Run workflow。
+- 予約中の記事どうしでリンクするときは、リンク先が同じ日時か先に公開されるようにする。
