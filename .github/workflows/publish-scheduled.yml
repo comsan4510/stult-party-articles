@@ -1,0 +1,60 @@
+# 予約記事の公開。
+# 予約中の記事は scheduled ブランチに置く（main に置くと、すぐ公開されてしまうため）。
+# 毎時、front matter の publish_at（日本時間）を過ぎた記事を main へ移して push し、
+# notify-discom.yml を起動して stult-party.com/a/ を再ビルドする。
+# （GITHUB_TOKEN での push では他のワークフローが動かないので、明示的に起動する）
+name: Publish scheduled articles
+
+on:
+  schedule:
+    - cron: "7 * * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: publish-scheduled
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Move due articles to main
+        id: move
+        run: |
+          if ! git ls-remote --exit-code --heads origin scheduled >/dev/null; then
+            echo "scheduled ブランチがないので終了します"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git worktree add ../queue origin/scheduled -B scheduled
+
+          status=0
+          python3 .github/scripts/publish_scheduled.py ../queue . > published.txt || status=$?
+          cat published.txt
+
+          if [ -s published.txt ]; then
+            git add -- *.md
+            git commit -m "publish scheduled: $(paste -sd ' ' published.txt)"
+            git -C ../queue add -A
+            git -C ../queue commit -m "published: $(paste -sd ' ' published.txt)"
+            git push origin main
+            git -C ../queue push origin scheduled
+            echo "published=true" >> "$GITHUB_OUTPUT"
+          fi
+          exit $status
+
+      - name: Rebuild stult-party.com/a/
+        if: always() && steps.move.outputs.published == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run notify-discom.yml --ref main
