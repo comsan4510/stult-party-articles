@@ -176,4 +176,4 @@ publish_at: 2026-12-11 12:00
 
 *Minecraft は Mojang Synergies AB の商標です。この記事は Mojang・Microsoft が承認・関係するものではありません。*
 
-*執筆: Stult Party 開発チーム / 公開日: 2026年12月9日*
+*執筆: Stult Party 開発チーム / 公開日: 2026年12月11日*
