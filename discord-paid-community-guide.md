@@ -353,7 +353,7 @@ Discord有料コミュニティの作り方は、次の6ステップです。
 
 [Stult Party](https://stult-party.com)は、ゲームコミュニティ向けにチャット・ボイス・募集投稿をまとめたプラットフォームです。
 
-コミュニティの月会費を集める機能はありません。お金を受け取れるのは、Minecraft（Java版）サーバーの[30日ごとの参加費](https://stult-party.com/servers/welcome)と、[配信の投げ銭](https://stult-party.com/live/welcome)です。月会費制の有料コミュニティを始めたい場合は、この記事で紹介した外部サービスを使うのが現実的です。コミュニティ作成は無料で試せます。詳しくは[Stult Partyのはじめ方](/a/stult-party-hajimekata/)をご覧ください。
+コミュニティの月会費を集める機能はありません。お金を受け取れるのは、Minecraft（Java版）サーバーの[30日ごとの参加費](https://stult-party.com/servers/welcome)と、[配信](https://stult-party.com/live/welcome)での投げ銭やスポンサー案件の報酬です。月会費制の有料コミュニティを始めたい場合は、この記事で紹介した外部サービスを使うのが現実的です。コミュニティ作成は無料で試せます。詳しくは[Stult Partyのはじめ方](/a/stult-party-hajimekata/)をご覧ください。
 
 ---
 
