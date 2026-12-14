@@ -169,7 +169,7 @@ date: 2026-12-11
 - **募集**の投稿で、参加者を募れる（[公開中の募集の一覧](https://stult-party.com/r/)）
 - **配信**（Stult Party Live）で、そのまま配信して現金の投げ銭を受け取れる（約80%が配信者に届きます）。YouTube や Twitch との同時配信も禁じていません
 
-サーバーへの参加費を集める機能は、いま準備中です。始め方は [Stult Party のはじめ方](/a/stult-party-hajimekata/)、配信については[配信者向けの案内](https://stult-party.com/live/welcome)にまとめています。
+Stult Party で立てた Java版のサーバーなら、30日ごとの参加費も集められます（18歳以上で、本人確認などの条件があります）。払った人の MCID が自動でホワイトリストに入ります。くわしくは[サーバーを運営する人向けの案内](https://stult-party.com/servers/welcome)を見てください。始め方は [Stult Party のはじめ方](/a/stult-party-hajimekata/)、配信については[配信者向けの案内](https://stult-party.com/live/welcome)にまとめています。
 
 ---
 

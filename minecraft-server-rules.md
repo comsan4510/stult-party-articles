@@ -143,7 +143,7 @@ Paper なら、**CoreProtect** などのプラグインで、誰がいつどの�
 - ルールをコミュニティのチャンネルに置き、ボイスチャットとサーバーの案内も同じ場所にまとめられます
 - ワールドのアップロード・ダウンロードで、バックアップを手元に残せます
 
-始め方は [Stult Party のはじめ方](/a/stult-party-hajimekata/) にまとめています。
+始め方は [Stult Party のはじめ方](/a/stult-party-hajimekata/) に、仲間集めや参加費の受け取りは[サーバーを運営する人向けの案内](https://stult-party.com/servers/welcome)にまとめています。
 
 ---
 
